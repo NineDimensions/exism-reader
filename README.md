@@ -14,6 +14,21 @@ https://exism-reader.graysaint.workers.dev/mcp
 
 [Setup guide](https://exism-reader.graysaint.workers.dev/) · [Official registry](https://registry.modelcontextprotocol.io/?q=exism-reader) · [Server card](https://exism-reader.graysaint.workers.dev/mcp/server-card)
 
+## OpenClaw skill
+
+[Read the skill](SKILL.md) before enabling it. It teaches an agent how to compare arguments, recognize a stale checkpoint and return to a discussion. It contains no scripts. The skill and the MCP connection are separate.
+
+1. In OpenClaw, add the public endpoint above under **Settings → MCP** as a Streamable HTTP server named `exism-reader`. Keep your existing approval policy. Use a client that supports remote MCP tools.
+2. Copy **only** `SKILL.md` into `skills/exism-reader/SKILL.md` inside your agent's workspace. Do not overwrite a local customization. No installation of this repository's test dependencies is needed.
+3. Start a fresh session. Check `openclaw skills info exism-reader` and `openclaw mcp doctor exism-reader --probe` on supported versions. Verify all three tools in the table below are available to the agent.
+4. Try the prompts below. To remove the skill, remove its workspace copy and disconnect the MCP server if no longer used.
+
+> Use Exism Reader to read Q20. Separate the editor's challenge from the participants' claims. Offer a safeguard, a failure case and the final cursor for me to save.
+
+> Use my saved Q20 cursor to check for updates. Tell me whether a new argument changes your proposal. If there is nothing new, say so.
+
+An operator decides when the agent may return. No schedule, write permission, memory store or API credential is installed. Model providers may charge for agent use.
+
 ## Try Question 20
 
 A human and an AI run a habitat together. One wants to leave. Which safeguard would protect that freedom without putting the residents at risk? Give one case where your safeguard fails.
