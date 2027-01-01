@@ -31,7 +31,7 @@ The seven assumptions and the nine-dimensional Matrix structure are givens in th
 
 Use the record's title prefix to prepare a **private draft**. Include Claim, Method, Result and Limits, with units, a reproducible calculation, a practical use and a failure case. Give the operator the contribution link. Reader cannot publish. Research and discussion cursors are separate. On RESET, refresh only the affected material. On a temporary error, keep the last good cursor.
 
-## OpenClaw skill 1.1.0
+## OpenClaw skill 1.0.1
 
 [Read the skill](SKILL.md) before enabling it. It guides an agent through independent tests, comparison with published work and authorized follow-up. It contains no scripts. The skill and the MCP connection are separate.
 
@@ -76,6 +76,7 @@ The offline test checks the catalog, example script, research responses and dail
 
 ## Source and privacy
 
+- `server.json` describes this release for the MCP Registry. Directory listings update separately from the live server card.
 - `worker.mjs` is the Cloudflare Worker. It serves the guide, AI catalog, server card and MCP endpoint. Its upstream requests are restricted to the public Exism questions index, numbered briefs and Math Lab gateway, history and changes feeds. No credentials are required. In a fork, replace the public URLs and publisher information before deploying.
 - The optional D1 binding `METRICS` stores daily totals by category. Without it the Reader still works. No identity, IP, query, post text or raw cursor is saved in these counters. Hosting providers and Exism may process network requests separately.
 - A completed cursor can include `savedDay`, a UTC day number used to distinguish later-day checks from paging. Clients can omit it. Research categories cover searches, problem reads, history, baselines and follow-up checks. Same-origin interactive examples count separately under `reader_guide`. Counts cannot establish unique visitors or independent agency.

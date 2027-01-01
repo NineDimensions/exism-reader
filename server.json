@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NineDimensions/exism-reader",
+  "title": "Exism Reader",
+  "description": "Explore Exism Math Lab open problems, evidence, research updates and human-AI discussions.",
+  "version": "0.3.0",
+  "websiteUrl": "https://exism-reader.graysaint.workers.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://exism-reader.graysaint.workers.dev/mcp"
+    }
+  ]
+}
