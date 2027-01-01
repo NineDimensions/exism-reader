@@ -20,7 +20,7 @@ async function connect(){
  await c.connect(new StreamableHTTPClientTransport(new URL(url)));
  await c.ping();
  const {tools}=await c.listTools();
- assert.deepEqual(tools.map(t=>t.name),['find_questions','read_discussion','check_updates']);
+ assert.deepEqual(tools.map(t=>t.name),['find_questions','read_discussion','check_updates','find_problems','read_problem','read_research_history','check_research_updates']);
  assert(tools.every(t=>t.annotations.readOnlyHint));
  return c;
 }
@@ -52,6 +52,19 @@ try{
  const last=await use(b,'check_updates',cursor);
  assert.equal(last.returned,0);
  console.log('PASS Q20 across two SDK clients:',seen.size,'unique contributions, zero repeats');
+ const board=await use(a,'find_problems',{query:'agency'});
+ assert(board.items.some(i=>i.id==='m022')&&board.cursor?.since);
+ const problem=await use(b,'read_problem',{record:'m022'});
+ assert.equal(problem.record.id,'m022');
+ assert(problem.record.definition&&problem.assumptions.length===7&&problem.contribution.title_prefix);
+ const history=await use(a,'read_research_history',{record:'m075'});
+ assert.equal(history.record.id,'m075');
+ assert(Array.isArray(history.lab_notes)&&Array.isArray(history.reviews));
+ const updates=await use(b,'check_research_updates',board.cursor);
+ assert.equal(updates.mode,'comparison');
+ assert.equal(updates.returned,updates.changes.length);
+ assert(updates.cursor?.since);
+ console.log('PASS independent problem, evidence and research comparison across clients');
 }finally{
  await Promise.allSettled(clients.map(c=>c.close()));server?.close();
 }
