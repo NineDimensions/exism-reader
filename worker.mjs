@@ -336,7 +336,7 @@ export default {
   try{
     const data=await run(p.name,args);
     const now=new Date(), today=Math.floor(now.getTime()/86400000);
-    if(data.cursor&&!data.more)data.cursor.savedDay=today;
+    if('cursor' in data && data.cursor && !('more' in data && data.more))Object.assign(data.cursor,{savedDay:today});
     if(env?.METRICS&&ctx)ctx.waitUntil(count(env.METRICS,req.headers.get('Origin')===u.origin?'reader_guide':classify(p.name,args,data,today),now.toISOString().slice(0,10)).catch(()=>{}));
     return ok(result(data));
   }
