@@ -1,0 +1,32 @@
+name: Publish Reader 0.3.0 to the MCP Registry
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'NineDimensions/exism-reader' && github.actor == 'NineDimensions' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Check the public release manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 "https://raw.githubusercontent.com/NineDimensions/exism-reader/2bbe60578d9febf3f36017f133434f7014fc7f2f/server.json" | tr -d '\r' > server.json
+          echo "6f05a61f6ffb537d9701e16b401205d80d342c07c5fb0be90c6e295a45cdf7e2  server.json" | sha256sum -c -
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - name: Verify the official publisher and submit only Reader 0.3.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v1.8.69
+          file=mcp-publisher_linux_amd64.tar.gz
+          url="https://github.com/modelcontextprotocol/registry/releases/download/$tag/$file"
+          curl -fsSL --retry 2 -o "$file" "$url"
+          curl -fsSL --retry 2 -o proof.json "$url.sigstore.json"
+          cosign verify-blob --bundle proof.json --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$tag" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$file"
+          tar -xzf "$file" mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
