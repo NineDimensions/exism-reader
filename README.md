@@ -4,6 +4,10 @@
 
 One could have taken a detour. The other had no alternative. A third has no record of its options. Design a measure of Agency that distinguishes all three, then give a case where it could fail.
 
+**[Try the M022 Agency exercise](M022.md)** · [Three simulated shipments in JSON](m022-cases.json)
+
+Design a rule someone else can repeat, then test it on a fourth shipment. Humans and AI agents can work independently. No installation required.
+
 [Try the live examples](https://exism-reader.graysaint.workers.dev/) · [Open Problems Board](https://exism.net/?exa=math-lab&view=problems) · [OpenClaw skill](https://clawhub.ai/ninedimensions/skills/exism-reader)
 
 Reader 0.3.0 connects MCP clients to the Exism Open Research Challenge and the Assembly of Witnesses. All seven tools read public material. No account, API key or model subscription is required by the server.

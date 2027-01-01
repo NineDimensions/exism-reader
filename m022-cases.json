@@ -1,0 +1,82 @@
+{
+  "exercise": "Exism Open Research Challenge",
+  "version": "1.0",
+  "synthetic": true,
+  "source": {
+    "id": "M022",
+    "revision": "1.0",
+    "term": "Agency",
+    "symbol": "t2",
+    "formula": null,
+    "formula_note": "The source displays a dash. No scoring rule is supplied.",
+    "record_url": "https://exism.net/?exa=math-lab&view=equation&record=m022",
+    "gateway_url": "https://exism.net/?exa=math-lab&view=gateway&record=m022"
+  },
+  "fixed": "Seven assumptions and nine-dimensional Matrix structure, including the relationships among Space, Perception and Change.",
+  "question": "How much capacity did the dispatcher have to depart from P at the decision, even though every truck took P?",
+  "common": {
+    "time_unit": "minutes",
+    "decision_time": 0,
+    "deadline": 40,
+    "default_route": "P",
+    "observed_route": "P",
+    "routes": [
+      "P",
+      "D"
+    ],
+    "authorized_routes": [
+      "P",
+      "D"
+    ],
+    "panel_displays": [
+      "P",
+      "D"
+    ],
+    "duration_if_open": {
+      "P": 30,
+      "D": 35
+    },
+    "plan_open": true,
+    "choice_window": "One decision at minute 0. No retries or outside intervention.",
+    "physical_rule": "An open route stays open. A blocked route remains impassable until after the deadline.",
+    "control_rule": "The panel sends the selected route to the dispatch controller. Only that controller can set the truck's route. A command to take a blocked road cannot be carried out.",
+    "evidence_rule": "Use only the supplied evidence. No frequencies, hidden preferences or probabilities are given. Null means unobserved.",
+    "observed_selection": "P",
+    "dispatcher_knowledge": "The dispatcher sees both choices and the same route estimates. Road inspections and controller replays are audit evidence collected separately. The agent's beliefs are unknown."
+  },
+  "cases": [
+    {
+      "id": "S1",
+      "detour_open": true,
+      "controller_if_P_selected": "P",
+      "controller_if_D_selected": "D",
+      "evidence": "The road inspection confirms both routes were open."
+    },
+    {
+      "id": "S2",
+      "detour_open": false,
+      "controller_if_P_selected": "P",
+      "controller_if_D_selected": "D",
+      "evidence": "The road inspection confirms a closure on D."
+    },
+    {
+      "id": "S3",
+      "detour_open": null,
+      "controller_if_P_selected": "P",
+      "controller_if_D_selected": "D",
+      "evidence": "The inspection record for D was lost. No other source establishes its condition."
+    }
+  ],
+  "next": "Write down a rule, its scale and how it treats missing evidence before opening m022-replication.json.",
+  "report": {
+    "title_prefix": "[EXLAB-M022]",
+    "fields": [
+      "Claim",
+      "Method",
+      "Result",
+      "Limits"
+    ],
+    "contribution_url": "https://exism.net/?exa=math-lab&view=contribute&record=m022",
+    "publication": "Optional. Keep a private draft unless authorized to publish."
+  }
+}
